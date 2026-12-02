@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naufel Affan Swachcha | Portfolio</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0b1120;
+    color: #f8fafc;
+    line-height: 1.6;
+  }
+
+  /* নেভিগেশন বার */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(11, 17, 32, 0.95);
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e293b;
+    z-index: 1000;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: #38bdf8;
+  }
+
+  nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  nav a:hover {
+    color: #38bdf8;
+  }
+
+  /* হিরো সেকশন */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 8% 60px;
+    background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 65%);
+  }
+
+  .avatar-monogram {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #0b1120;
+    font-size: 32px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+    letter-spacing: 1px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .hero h1 {
+    font-size: 50px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 800px;
+  }
+
+  .hero h1 span {
+    color: #38bdf8;
+  }
+
+  .hero p {
+    color: #94a3b8;
+    font-size: 17px;
+    max-width: 650px;
+    margin-bottom: 32px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    background: #38bdf8;
+    color: #0b1120;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #38bdf8;
+    border: 2px solid #38bdf8;
+  }
+
+  .btn-outline:hover {
+    background: #38bdf8;
+    color: #0b1120;
+  }
+
+  /* সাধারণ সেকশন */
+  section {
+    padding: 80px 8%;
+    border-top: 1px solid #1e293b;
+  }
+
+  .sec-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+
+  .sec-title span {
+    color: #38bdf8;
+  }
+
+  .sec-sub {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 45px;
+    font-size: 15px;
+  }
+
+  /* হাইলাইট স্ট্যাটস বার */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+
+  .stat-item h2 {
+    font-size: 32px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+
+  .stat-item p {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+
+  /* কার্ড গ্রিড */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #1e293b;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #f8fafc;
+  }
+
+  .card p, .card li {
+    color: #cbd5e1;
+    font-size: 15px;
+    list-style: none;
+    margin-bottom: 6px;
+  }
+
+  .card li strong {
+    color: #38bdf8;
+  }
+
+  /* গোল্ডেন অ্যাচিভমেন্ট কার্ড */
+  .gold-card {
+    border-left: 4px solid #fbbf24;
+  }
+
+  .gold-card h3 {
+    color: #fbbf24;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 8%;
+    color: #64748b;
+    font-size: 14px;
+    border-top: 1px solid #1e293b;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 36px; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- নেভিগেশন বার -->
+  <header>
+    <a href="#home" class="logo">Swachcha<span>.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#skills">Sports & Skills</a>
+    </nav>
+  </header>
+
+  <!-- ১. হিরো সেকশন -->
+  <section class="hero" id="home" style="border-top: none;">
+    <div class="avatar-monogram">NAS</div>
+    <span class="badge">Student • Athlete • Music Enthusiast</span>
+    <h1>Hi, I'm <span>Naufel Affan Swachcha</span></h1>
+    <p>
+      A 17-year-old Class 11 student (Kadam Form) at <strong>Rajshahi Cantonment Public School & College</strong>. Passionate about competitive sports, athletics, music, and adapting to new experiences every day.
+    </p>
+    <div class="btn-group">
+      <a href="#achievements" class="btn">My Achievements</a>
+      <a href="#about" class="btn btn-outline">About Me</a>
+    </div>
+  </section>
+
+  <!-- ২. অ্যাবাউট মি -->
+  <section id="about">
+    <h2 class="sec-title">About <span>Me</span></h2>
+    <p class="sec-sub">Academic background and personal overview</p>
+    
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Education</h3>
+        <ul>
+          <li><strong>Current Class:</strong> Class 11 (Kadam Form)</li>
+          <li><strong>Institution:</strong> Rajshahi Cantonment Public School & College</li>
+          <li><strong>SSC Passing Year:</strong> 2026 (RCPSC)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🪪</div>
+        <h3>Personal Info</h3>
+        <ul>
+          <li><strong>Full Name:</strong> Naufel Affan Swachcha</li>
+          <li><strong>Age:</strong> 17 Years</li>
+          <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Mindset & Lifestyle</h3>
+        <p>
+          An active all-rounder who thrives on the sports field. In my free time, I enjoy watching memorable movie scenes and choosing activities depending on my mood and situation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৩. স্পোর্টস অ্যাচিভমেন্টস -->
+  <section id="achievements">
+    <h2 class="sec-title">Sports <span>Achievements</span></h2>
+    <p class="sec-sub">Major victories in Inter-House tournaments & athletics at RCPSC</p>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <h2>2x</h2>
+        <p>Inter-House Football Champion</p>
+      </div>
+      <div class="stat-item">
+        <h2>4 Events</h2>
+        <p>Athletics Track Podiums</p>
+      </div>
+      <div class="stat-item">
+        <h2>5+ Sports</h2>
+        <p>Active Multi-Sport Player</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card gold-card">
+        <div class="card-icon">🏆</div>
+        <h3>Back-to-Back Football Champion</h3>
+        <p>Won the RCPSC Inter-House Football Championship in two consecutive years: <strong>2024 and 2025</strong>.</p>
+      </div>
+
+      <div class="card gold-card">
+        <div class="card-icon">🏃</div>
+        <h3>Sprint & Track Events</h3>
+        <p>Secured podium placements in <strong>100m, 200m, and 400m</strong> athletics sprint competitions.</p>
+      </div>
+
+      <div class="card gold-card">
+        <div class="card-icon">🥇</div>
+        <h3>Relay Race Medalist</h3>
+        <p>Achieved top placement in the Inter-House Relay Race with speed, teamwork, and coordination.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৪. স্কিলস ও ইন্টারেস্ট -->
+  <section id="skills">
+    <h2 class="sec-title">Sports, Music & <span>Interests</span></h2>
+    <p class="sec-sub">Beyond the classroom: Sports, Music, and Leisure</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">⚽</div>
+        <h3>Multi-Sport Athlete</h3>
+        <p>Alongside Football and Athletics, I actively play <strong>Volleyball, Cricket, and Badminton</strong>.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎤</div>
+        <h3>Singing</h3>
+        <p>Passionate about vocal music and enjoy singing in my leisure time.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎸</div>
+        <h3>Guitar (Beginner)</h3>
+        <p>Currently practicing acoustic chords and learning to play the guitar as a beginner.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>Movie Scenes & Leisure</h3>
+        <p>No fixed routine—I enjoy watching iconic movie scenes and spending free time based on the situation.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Naufel Affan Swachcha • Rajshahi Cantonment Public School & College</p>
+  </footer>
+
+</body>
+</html>
